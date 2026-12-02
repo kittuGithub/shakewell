@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.89.0",
+    "zod": "npm:zod@4.1.13"
+  },
+  "compilerOptions": { "strict": true, "lib": ["deno.window", "dom", "esnext"] }
+}

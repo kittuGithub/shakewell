@@ -1,0 +1,13 @@
+create extension if not exists pgtap with schema extensions;
+begin;
+select plan(8);
+select ok((select relrowsecurity from pg_class where oid='public.drinks'::regclass),'Drinks enforce RLS');
+select ok((select relrowsecurity from pg_class where oid='public.handshake_sessions'::regclass),'Sessions enforce RLS');
+select ok(not has_table_privilege('authenticated','public.handshake_tokens','SELECT'),'Tokens are private');
+select ok(not has_table_privilege('authenticated','public.verified_ratings','INSERT'),'Ratings require moderated server path');
+select ok(not has_table_privilege('authenticated','public.drinks','UPDATE'),'Aggregates cannot be edited by clients');
+select ok(not has_function_privilege('authenticated','public.complete_handshake(uuid,uuid)','EXECUTE'),'Clients cannot bypass token verification');
+select ok(not has_function_privilege('anon','public.create_drop(uuid,uuid,integer,integer)','EXECUTE'),'Visitors cannot dispatch notifications');
+select ok(has_function_privilege('anon','public.get_nearby_venues_with_drinks(double precision,double precision,double precision,text)','EXECUTE'),'Visitors can discover venues');
+select * from finish();
+rollback;

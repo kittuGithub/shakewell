@@ -1,0 +1,27 @@
+project_id = "shakewell"
+
+[auth]
+site_url = "shakewell://"
+additional_redirect_urls = ["shakewell://auth/callback"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.generate-handshake-token]
+verify_jwt = false
+[functions.verify-handshake-and-unlock]
+verify_jwt = false
+[functions.dispatch-nightly-drop]
+verify_jwt = false
+[functions.deliver-notifications]
+verify_jwt = false
+[functions.sync-google-place]
+verify_jwt = false
+[functions.publish-drink]
+verify_jwt = false
+[functions.submit-rating]
+verify_jwt = false
+[functions.delete-account]
+verify_jwt = false

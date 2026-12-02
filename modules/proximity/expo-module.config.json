@@ -1,0 +1,1 @@
+{"platforms":["apple","android"],"apple":{"modules":["ShakewellProximityModule"]},"android":{"modules":["expo.modules.shakewellproximity.ShakewellProximityModule"]}}
